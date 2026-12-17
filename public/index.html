@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f5e34" />
+    <title>ApiConseil Togo</title>
+    <meta name="description" content="Conseils simples pour vos abeilles et votre ruche au Togo." />
+    <style>
+      :root {
+        --bg: #faf6ec;
+        --surface: #ffffff;
+        --surface-soft: #f2ecdc;
+        --text: #162119;
+        --text-muted: #425447;
+        --border: #d8d0be;
+        --green: #1f5e34;
+        --green-hover: #184a29;
+        --green-soft: #e8f3ec;
+        --honey: #f0a500;
+        --honey-border: #c98600;
+        --honey-text: #6e4700;
+        --danger: #b71c1c;
+        --danger-bg: #fdecec;
+        --focus: #0b57d0;
+        --shadow: 0 2px 8px rgba(22, 33, 25, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111813;
+          --surface: #1a241d;
+          --surface-soft: #233027;
+          --text: #f3efe4;
+          --text-muted: #c6d1c8;
+          --border: #324438;
+          --green: #2b7a46;
+          --green-hover: #348f53;
+          --green-soft: #1f3326;
+          --honey: #f0a500;
+          --honey-border: #f0a500;
+          --honey-text: #ffd270;
+          --danger: #ef5350;
+          --danger-bg: #3b1c1c;
+          --focus: #8ab4f8;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 17px;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .app-header {
+        background-color: var(--green);
+        color: #ffffff;
+        padding: 20px 16px;
+        border-bottom: 4px solid var(--honey);
+      }
+
+      .header-inner,
+      .main-container {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .app-title {
+        margin: 0;
+        font-size: 1.65rem;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .app-subtitle {
+        margin: 6px 0 0;
+        font-size: 1rem;
+        color: #f4f7f4;
+      }
+
+      .main-container {
+        padding: 20px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .panel {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 1.06rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+
+      .question-input {
+        width: 100%;
+        min-height: 132px;
+        padding: 14px;
+        font-family: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        color: var(--text);
+        background-color: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        resize: vertical;
+        transition: border-color 0.15s ease;
+      }
+
+      .question-input::placeholder {
+        color: var(--text-muted);
+        opacity: 0.85;
+      }
+
+      .question-input:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .question-input:focus {
+        border-color: var(--green);
+      }
+
+      .input-meta {
+        margin-top: 8px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .char-counter {
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .examples-block {
+        margin-top: 14px;
+      }
+
+      .examples-title {
+        margin: 0 0 10px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .examples-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 600px) {
+        .examples-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .example-btn {
+        min-height: 50px;
+        padding: 12px 14px;
+        text-align: left;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--text);
+        background-color: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .example-btn:hover {
+        background-color: var(--green-soft);
+        border-color: var(--green);
+      }
+
+      .error-banner {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: var(--danger-bg);
+        border: 1px solid var(--danger);
+        color: var(--danger);
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .actions-row {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 600px) {
+        .actions-row {
+          flex-direction: row;
+        }
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        min-height: 54px;
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn-primary {
+        flex: 2;
+        background-color: var(--green);
+        color: #ffffff;
+        border: 2px solid var(--green);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--green-hover);
+        border-color: var(--green-hover);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        flex: 1;
+        background-color: var(--surface);
+        color: var(--text);
+        border: 2px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--surface-soft);
+      }
+
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        flex-shrink: 0;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .results-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .result-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .result-card.urgence-faible {
+        border: 3px solid var(--green);
+      }
+
+      .result-card.urgence-moyenne {
+        border: 3px solid var(--honey-border);
+      }
+
+      .result-card.urgence-haute {
+        border: 3px solid var(--danger);
+      }
+
+      .card-title {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .result-meta {
+        margin: 0 0 12px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .result-meta .urgence-label-faible {
+        color: var(--green);
+      }
+
+      .result-meta .urgence-label-moyenne {
+        color: var(--honey-text);
+      }
+
+      .result-meta .urgence-label-haute {
+        color: var(--danger);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .result-meta .urgence-label-faible {
+          color: #6fd390;
+        }
+      }
+
+      .explication-text {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .advice-list,
+      .precautions-list {
+        margin: 0;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .advice-list li,
+      .precautions-list li {
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <h1 class="app-title">ApiConseil Togo</h1>
+        <p class="app-subtitle">Conseils simples pour vos abeilles et votre ruche</p>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="panel" aria-labelledby="question-label">
+        <form id="conseil-form" novalidate>
+          <label id="question-label" class="field-label" for="question">
+            Décrivez le problème observé dans votre ruche
+          </label>
+          <textarea
+            id="question"
+            name="question"
+            class="question-input"
+            maxlength="500"
+            rows="4"
+            placeholder="Exemple : Des fourmis rouges montent sur les pieds de ma ruche depuis deux jours..."
+          ></textarea>
+
+          <div class="input-meta">
+            <span id="char-counter" class="char-counter" aria-live="polite">0/500</span>
+          </div>
+
+          <div class="examples-block">
+            <p class="examples-title">Exemples rapides :</p>
+            <div class="examples-grid">
+              <button type="button" class="example-btn" data-example="Fourmis dans ma ruche">
+                Fourmis dans ma ruche
+              </button>
+              <button type="button" class="example-btn" data-example="Les abeilles ont quitté la ruche">
+                Les abeilles ont quitté la ruche
+              </button>
+              <button type="button" class="example-btn" data-example="Abeilles très agressives">
+                Abeilles très agressives
+              </button>
+              <button type="button" class="example-btn" data-example="Peu de miel cette saison">
+                Peu de miel cette saison
+              </button>
+            </div>
+          </div>
+
+          <div id="form-error" class="error-banner hidden" role="alert"></div>
+
+          <div class="actions-row">
+            <button type="submit" id="submit-btn" class="btn-primary">
+              <span id="submit-spinner" class="spinner hidden" aria-hidden="true"></span>
+              <span id="submit-label">Analyser avec l’IA</span>
+            </button>
+            <button type="button" id="reset-btn" class="btn-secondary">
+              Nouvelle question
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-section" class="results-section hidden" aria-live="polite">
+        <article id="card-explication" class="result-card">
+          <h2 class="card-title">Explication</h2>
+          <p id="result-meta" class="result-meta"></p>
+          <p id="explication-text" class="explication-text"></p>
+        </article>
+
+        <article class="result-card">
+          <h2 class="card-title">Trois conseils pratiques</h2>
+          <ol id="conseils-list" class="advice-list"></ol>
+        </article>
+
+        <article class="result-card">
+          <h2 class="card-title">Précautions</h2>
+          <ul id="precautions-list" class="precautions-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var OFFLINE_BASE = {
+          fourmis: {
+            explication:
+              "Les fourmis cherchent le miel, le pollen et les larves dans la ruche. Au Togo, surtout après les pluies ou quand la ruche touche les herbes, elles montent par les supports et peuvent pousser les abeilles locales à quitter la ruche.",
+            conseils: [
+              "Coupez toutes les herbes, branches et toiles d'araignée qui touchent la ruche ou son support.",
+              "Placez les quatre pieds du support dans des boîtes ou demi-bidons remplis d'eau avec un peu d'huile de vidange ou d'huile usagée.",
+              "Saupoudrez de la cendre de bois sèche tout autour de la base des pieds pour bloquer le passage des fourmis."
+            ],
+            precautions: [
+              "Allumez votre enfumoir avec une fumée douce avant d'intervenir près de la ruche.",
+              "Portez votre tenue complète, voile bien fermé et gants, surtout avec les abeilles locales très réactives.",
+              "Évitez de renverser de l'huile usagée directement sur le bois de la ruche ou sur les abeilles."
+            ],
+            urgence: "moyenne"
+          },
+          fuite: {
+            explication:
+              "Les abeilles locales (Apis mellifera adansonii) désertent facilement si elles manquent de nourriture en saison sèche, s'il fait trop chaud sans ombre, ou si elles sont attaquées par les fourmis, la fausse teigne ou le feu. Une ouverture trop fréquente de la ruche peut aussi provoquer leur départ.",
+            conseils: [
+              "Vérifiez l'intérieur de la ruche vide pour repérer la cause : fourmis, toiles de vers, odeur forte ou manque d'ombre.",
+              "Nettoyez et raclez proprement la ruche, puis frottez l'intérieur avec un peu de cire d'abeille ou de feuilles de citronnelle pour attirer un nouvel essaim.",
+              "Installez la ruche à l'ombre d'un arbre, à l'abri du vent chaud de l'harmattan, avec des pieds protégés dans l'eau."
+            ],
+            precautions: [
+              "Gardez la zone autour du rucher bien désherbée pour protéger vos ruches contre les feux de brousse.",
+              "Évitez d'ouvrir les ruches restantes trop souvent, surtout aux heures chaudes de la journée.",
+              "Placez un point d'eau propre avec des cailloux ou des flotteurs près du rucher pendant la saison sèche."
+            ],
+            urgence: "moyenne"
+          },
+          fausse_teigne: {
+            explication:
+              "La fausse teigne est un petit papillon de nuit dont les larves creusent les rayons de cire et laissent des toiles blanches. Elle s'installe surtout dans les colonies affaiblies ou dans les ruches trop grandes que les abeilles n'arrivent pas à occuper entièrement.",
+            conseils: [
+              "Retirez et écrasez les rayons abîmés qui portent des toiles ou des vers, puis faites fondre la cire saine ou jetez les déchets loin du rucher.",
+              "Réduisez l'espace libre dans la ruche avec une planche de partition pour que les abeilles puissent bien défendre tous les rayons.",
+              "Resserrez l'entrée de la ruche avec une petite cale en bois ou de la terre pour faciliter le gardiennage par les abeilles."
+            ],
+            precautions: [
+              "Travaillez tôt le matin ou en fin d'après-midi quand il fait plus frais et que les abeilles sont plus calmes.",
+              "Ne laissez jamais traîner de vieux morceaux de cire ou de rayons près du rucher, car ils attirent les papillons.",
+              "Portez votre voile et gardez l'enfumoir prêt à portée de main pendant le nettoyage."
+            ],
+            urgence: "moyenne"
+          },
+          agressives: {
+            explication:
+              "Les abeilles locales sont naturellement très défensives pour protéger leur couvain et leur miel. Leur agressivité augmente vite s'il fait très chaud, pendant le vent sec de l'harmattan, en cas de pillage entre ruches, ou si un animal, des bruits ou des pesticides proches les dérangent.",
+            conseils: [
+              "Éloignez immédiatement les personnes et les animaux de la zone, puis laissez la ruche calme sans l'ouvrir aujourd'hui.",
+              "Observez à distance s'il y a des prédateurs (lézards, crapauds, fourmis, guêpes) ou des odeurs fortes (carburant, parfum, alcool) près du rucher.",
+              "Lors de la prochaine visite, intervenez en fin d'après-midi avec une fumée douce et froide et des gestes lents sans secouer la ruche."
+            ],
+            precautions: [
+              "Si quelqu'un reçoit de nombreuses piqûres ou montre un malaise (gonflement du visage, gêne pour respirer), éloignez-vous et allez vite au centre de santé.",
+              "Tenez les enfants et les animaux domestiques à bonne distance du rucher en permanence.",
+              "Faites-vous accompagner par un apiculteur expérimenté si la colonie reste impossible à approcher."
+            ],
+            urgence: "haute"
+          },
+          peu_miel: {
+            explication:
+              "Une faible récolte s'explique souvent par un manque de fleurs ou d'eau pendant la saison sèche, des récoltes trop fréquentes ou des feux de brousse qui détruisent les arbres mellifères comme le karité, le néré ou le manguier. Une colonie affaiblie par les parasites produit aussi peu de réserves.",
+            conseils: [
+              "Installez des abreuvoirs simples à l'ombre près du rucher avec des cailloux ou des bâtons pour que les abeilles ne se noient pas.",
+              "Laissez toujours quelques rayons de miel à la colonie lors de la récolte pour qu'elle garde sa force avant les prochaines floraisons.",
+              "Protégez les arbres mellifères autour du rucher et évitez d'ouvrir la ruche inutilement pendant la miellée."
+            ],
+            precautions: [
+              "Ne récoltez jamais tout le miel d'un coup, au risque de pousser les abeilles à déserter la ruche.",
+              "Évitez de poser les ruches près des champs traités aux pesticides, comme certaines parcelles de coton.",
+              "Portez votre tenue complète et utilisez une fumée légère pour ne pas donner un goût de fumée au miel."
+            ],
+            urgence: "faible"
+          },
+          general: {
+            explication:
+              "Sans voir la ruche, la cause la plus courante d'un problème au rucher vient d'un dérangement extérieur (fourmis, chaleur directe, humidité, bruit) ou d'un manque d'eau et de fleurs en saison sèche. Une observation calme de l'entrée de la ruche permet souvent de repérer le problème.",
+            conseils: [
+              "Observez l'entrée de la ruche pendant cinq minutes sans l'ouvrir : regardez si des fourmis montent ou si des abeilles portent du pollen.",
+              "Vérifiez que la ruche est bien à l'ombre, stable, à l'abri du vent fort et entourée d'une zone propre sans hautes herbes.",
+              "Assurez-vous que les abeilles ont de l'eau propre à proximité et que les pieds du support sont protégés contre les insectes."
+            ],
+            precautions: [
+              "Portez toujours votre tenue de protection et gardez un enfumoir allumé avant toute manipulation.",
+              "Préférez visiter le rucher tôt le matin ou en fin d'après-midi, jamais en plein soleil de midi.",
+              "En cas de doute ou de forte agressivité des abeilles, demandez conseil à un apiculteur expérimenté ou au technicien agricole."
+            ],
+            urgence: "faible"
+          }
+        };
+
+        function findOfflineAdvice(questionText) {
+          var q = (questionText || '').toLowerCase();
+          if (q.indexOf('fourmi') !== -1 || q.indexOf('magnan') !== -1 || q.indexOf('grimp') !== -1) {
+            return OFFLINE_BASE.fourmis;
+          }
+          if (
+            q.indexOf('quitt') !== -1 ||
+            q.indexOf('fui') !== -1 ||
+            q.indexOf('désert') !== -1 ||
+            q.indexOf('desert') !== -1 ||
+            q.indexOf('parti') !== -1 ||
+            q.indexOf('abandon') !== -1 ||
+            q.indexOf('vide') !== -1
+          ) {
+            return OFFLINE_BASE.fuite;
+          }
+          if (
+            q.indexOf('teigne') !== -1 ||
+            q.indexOf('ver') !== -1 ||
+            q.indexOf('larve') !== -1 ||
+            q.indexOf('chenille') !== -1 ||
+            q.indexOf('toile') !== -1 ||
+            q.indexOf('papillon') !== -1
+          ) {
+            return OFFLINE_BASE.fausse_teigne;
+          }
+          if (
+            q.indexOf('agress') !== -1 ||
+            q.indexOf('piqu') !== -1 ||
+            q.indexOf('méchant') !== -1 ||
+            q.indexOf('mechant') !== -1 ||
+            q.indexOf('attaq') !== -1 ||
+            q.indexOf('nerveu') !== -1 ||
+            q.indexOf('furieu') !== -1
+          ) {
+            return OFFLINE_BASE.agressives;
+          }
+          if (
+            q.indexOf('miel') !== -1 ||
+            q.indexOf('récolt') !== -1 ||
+            q.indexOf('recolt') !== -1 ||
+            q.indexOf('peu') !== -1 ||
+            q.indexOf('saison') !== -1 ||
+            q.indexOf('production') !== -1
+          ) {
+            return OFFLINE_BASE.peu_miel;
+          }
+          return OFFLINE_BASE.general;
+        }
+
+        var form = document.getElementById('conseil-form');
+        var textarea = document.getElementById('question');
+        var counter = document.getElementById('char-counter');
+        var errorBanner = document.getElementById('form-error');
+        var submitBtn = document.getElementById('submit-btn');
+        var submitSpinner = document.getElementById('submit-spinner');
+        var submitLabel = document.getElementById('submit-label');
+        var resetBtn = document.getElementById('reset-btn');
+        var exampleButtons = document.querySelectorAll('.example-btn');
+
+        var resultsSection = document.getElementById('results-section');
+        var cardExplication = document.getElementById('card-explication');
+        var resultMeta = document.getElementById('result-meta');
+        var explicationText = document.getElementById('explication-text');
+        var conseilsList = document.getElementById('conseils-list');
+        var precautionsList = document.getElementById('precautions-list');
+
+        var isLoading = false;
+
+        function updateCounter() {
+          var len = textarea.value.length;
+          counter.textContent = len + '/500';
+        }
+
+        function showError(msg) {
+          errorBanner.textContent = msg;
+          errorBanner.classList.remove('hidden');
+        }
+
+        function hideError() {
+          errorBanner.textContent = '';
+          errorBanner.classList.add('hidden');
+        }
+
+        function setLoading(loading) {
+          isLoading = loading;
+          submitBtn.disabled = loading;
+          if (loading) {
+            submitSpinner.classList.remove('hidden');
+            submitLabel.textContent = 'Analyse en cours';
+          } else {
+            submitSpinner.classList.add('hidden');
+            submitLabel.textContent = 'Analyser avec l’IA';
+          }
+        }
+
+        function clearList(el) {
+          while (el.firstChild) {
+            el.removeChild(el.firstChild);
+          }
+        }
+
+        function renderResult(data, sourceLabel) {
+          var urgence =
+            data.urgence === 'faible' || data.urgence === 'moyenne' || data.urgence === 'haute'
+              ? data.urgence
+              : 'moyenne';
+
+          cardExplication.classList.remove('urgence-faible', 'urgence-moyenne', 'urgence-haute');
+          cardExplication.classList.add('urgence-' + urgence);
+
+          clearList(resultMeta);
+          var sourceSpan = document.createElement('span');
+          sourceSpan.textContent = sourceLabel;
+          var sep = document.createElement('span');
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = ' · ';
+          var urgenceSpan = document.createElement('span');
+          urgenceSpan.className = 'urgence-label-' + urgence;
+          urgenceSpan.textContent = 'Urgence ' + urgence;
+
+          resultMeta.appendChild(sourceSpan);
+          resultMeta.appendChild(sep);
+          resultMeta.appendChild(urgenceSpan);
+
+          explicationText.textContent = String(data.explication || '');
+
+          clearList(conseilsList);
+          var conseils = Array.isArray(data.conseils) ? data.conseils.slice(0, 3) : [];
+          for (var i = 0; i < conseils.length; i++) {
+            var liConseil = document.createElement('li');
+            liConseil.textContent = String(conseils[i]);
+            conseilsList.appendChild(liConseil);
+          }
+
+          clearList(precautionsList);
+          var precautions = Array.isArray(data.precautions) ? data.precautions.slice(0, 3) : [];
+          for (var j = 0; j < precautions.length; j++) {
+            var liPrec = document.createElement('li');
+            liPrec.textContent = String(precautions[j]);
+            precautionsList.appendChild(liPrec);
+          }
+
+          resultsSection.classList.remove('hidden');
+          var reduceMotion =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          resultsSection.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'nearest'
+          });
+        }
+
+        textarea.addEventListener('input', function () {
+          updateCounter();
+          if (textarea.value.trim().length >= 8) {
+            hideError();
+          }
+        });
+
+        for (var k = 0; k < exampleButtons.length; k++) {
+          exampleButtons[k].addEventListener('click', function (event) {
+            var text = event.currentTarget.getAttribute('data-example') || '';
+            textarea.value = text;
+            updateCounter();
+            hideError();
+            textarea.focus();
+          });
+        }
+
+        resetBtn.addEventListener('click', function () {
+          textarea.value = '';
+          updateCounter();
+          hideError();
+          resultsSection.classList.add('hidden');
+          textarea.focus();
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (isLoading) return;
+
+          var question = textarea.value.trim();
+          if (question.length < 8) {
+            showError('Écrivez au moins une phrase pour décrire le problème.');
+            textarea.focus();
+            return;
+          }
+
+          hideError();
+
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            renderResult(findOfflineAdvice(question), 'Conseil hors connexion');
+            return;
+          }
+
+          setLoading(true);
+
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timeoutId = setTimeout(function () {
+            if (controller) controller.abort();
+          }, 16000);
+
+          fetch('/api/conseil', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ question: question }),
+            signal: controller ? controller.signal : undefined
+          })
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('HTTP_ERROR');
+              }
+              return response.json();
+            })
+            .then(function (data) {
+              if (
+                !data ||
+                typeof data.explication !== 'string' ||
+                !Array.isArray(data.conseils) ||
+                data.conseils.length === 0 ||
+                !Array.isArray(data.precautions)
+              ) {
+                throw new Error('INVALID_DATA');
+              }
+              renderResult(data, 'Analyse IA Gemini');
+            })
+            .catch(function () {
+              renderResult(findOfflineAdvice(question), 'Conseil hors connexion');
+            })
+            .finally(function () {
+              clearTimeout(timeoutId);
+              setLoading(false);
+            });
+        });
+
+        updateCounter();
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js').catch(function () {});
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

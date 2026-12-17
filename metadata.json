@@ -1,0 +1,6 @@
+{
+  "name": "ApiConseil Togo",
+  "description": "Conseils pratiques d'apiculture tropicale pour les apiculteurs débutants du Togo, avec assistant IA Gemini et base hors connexion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
